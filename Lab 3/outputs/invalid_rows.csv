@@ -1,0 +1,3 @@
+raw_line,reason
+"Adelie,Torgersen,,,,,","missing bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g"
+"Gentoo,Biscoe,,,,,","missing bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g"

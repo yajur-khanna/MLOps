@@ -1,0 +1,9 @@
+species,sex,mean_body_mass_g
+Adelie,MALE,4043.5
+Adelie,FEMALE,3368.8
+Adelie,UNKNOWN,3540.0
+Chinstrap,FEMALE,3527.2
+Chinstrap,MALE,3939.0
+Gentoo,FEMALE,4679.7
+Gentoo,MALE,5484.8
+Gentoo,UNKNOWN,4587.5

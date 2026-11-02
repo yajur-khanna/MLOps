@@ -1,0 +1,10 @@
+species,rank,body_mass_g,island,sex
+Adelie,1,4775.0,Biscoe,MALE
+Adelie,2,4725.0,Biscoe,MALE
+Adelie,3,4700.0,Torgersen,MALE
+Chinstrap,1,4800.0,Dream,MALE
+Chinstrap,2,4550.0,Dream,MALE
+Chinstrap,3,4500.0,Dream,MALE
+Gentoo,1,6300.0,Biscoe,MALE
+Gentoo,2,6050.0,Biscoe,MALE
+Gentoo,3,6000.0,Biscoe,MALE

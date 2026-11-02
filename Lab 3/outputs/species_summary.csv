@@ -1,0 +1,4 @@
+species,count,mean_body_mass_g,mean_flipper_mm,mean_bill_ratio
+Adelie,151,3700.7,190.0,2.12
+Chinstrap,68,3733.1,195.8,2.654
+Gentoo,123,5076.0,217.2,3.176
