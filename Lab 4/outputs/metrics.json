@@ -1,0 +1,43 @@
+{
+  "trained_at": "2026-11-16T03:35:46+00:00",
+  "data": {
+    "file": "abalone.csv",
+    "sha256": "b36baf97dbcb1ae8d70ae95dd06794ce7878aef96cefc29cd0c8ca0fd9f8aee1",
+    "rows_read": 4177,
+    "rows_used": 4171,
+    "rows_dropped": {
+      "sex is not M, F or I": 0,
+      "a measurement is missing": 0,
+      "height is zero or less": 2,
+      "a part weighs more than the whole abalone": 5,
+      "total (a row can break more than one rule)": 6
+    }
+  },
+  "split": {
+    "train": 3336,
+    "test": 835
+  },
+  "settings": {
+    "n_estimators": 200,
+    "min_samples_leaf": 5,
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "model": {
+    "mae_years": 1.521,
+    "rmse_years": 2.17,
+    "r2": 0.55
+  },
+  "baseline_mean_age": {
+    "mae_years": 2.376,
+    "rmse_years": 3.237,
+    "r2": 0.0
+  },
+  "share_within_2_years": 0.758,
+  "versions": {
+    "python": "3.12.16",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  }
+}

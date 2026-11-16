@@ -1,0 +1,7 @@
+# Keep the build context small: only src/ and data/ go into the image.
+outputs/
+reference/
+README.md
+*.tar
+**/__pycache__
+.DS_Store
