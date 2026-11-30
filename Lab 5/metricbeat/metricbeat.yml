@@ -1,0 +1,32 @@
+# Optional (docker compose --profile monitoring up -d): metrics of the stack itself, and of this lab's containers.
+metricbeat.modules:
+  - module: elasticsearch
+    xpack.enabled: true
+    period: 10s
+    hosts: ["http://elasticsearch:9200"]
+
+  - module: logstash
+    xpack.enabled: true
+    period: 10s
+    hosts: ["http://logstash:9600"]
+
+  - module: kibana
+    xpack.enabled: true
+    period: 10s
+    hosts: ["http://kibana:5601"]
+
+  - module: docker
+    metricsets: ["container", "cpu", "memory", "network"]
+    hosts: ["unix:///var/run/docker.sock"]
+    period: 10s
+    processors:
+      # Only this lab's containers. The original collected every container on the machine. The module puts a
+      # container's labels under docker.container.labels, with the dots of the label names turned into underscores.
+      - drop_event:
+          when:
+            not:
+              equals:
+                docker.container.labels.com_docker_compose_project: "lab5-elk"
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]

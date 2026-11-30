@@ -1,0 +1,32 @@
+{
+  "weighted": {
+    "mae_2012": 75.48,
+    "retrains": 4,
+    "final_model_version": 5,
+    "alerts": {
+      "feature_drift": 153,
+      "performance_degraded": 15,
+      "data_quality": 1
+    }
+  },
+  "uniform": {
+    "mae_2012": 85.07,
+    "retrains": 5,
+    "final_model_version": 6,
+    "alerts": {
+      "feature_drift": 152,
+      "performance_degraded": 19,
+      "data_quality": 1
+    }
+  },
+  "never": {
+    "mae_2012": 89.71,
+    "retrains": 0,
+    "final_model_version": 1,
+    "alerts": {
+      "feature_drift": 157,
+      "performance_degraded": 52,
+      "data_quality": 1
+    }
+  }
+}

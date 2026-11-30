@@ -1,0 +1,4 @@
+# Logstash settings. The image ships an empty logstash.yml; these replace it.
+api.http.host: "0.0.0.0"        # the monitoring API on 9600, for the health check and Metricbeat
+pipeline.workers: 1             # one small pipeline: one worker is enough and saves memory
+pipeline.ordered: false        # order does not matter: every event has its own document id

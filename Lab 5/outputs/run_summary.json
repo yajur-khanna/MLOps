@@ -1,0 +1,35 @@
+{
+  "run_id": "e8444ae7ddc5",
+  "policy": "weighted",
+  "weeks": 53,
+  "rows_scored": 8710,
+  "mae_2012": 75.48,
+  "retrains": 4,
+  "final_model_version": 5,
+  "alerts": {
+    "feature_drift": 153,
+    "performance_degraded": 15,
+    "data_quality": 1
+  },
+  "first_model_holdout_mae": 32.56,
+  "first_model_baseline_mae": 41.37,
+  "settings": {
+    "data_path": "/app/data/hour.csv",
+    "log_dir": "/logs",
+    "model_dir": "/models",
+    "output_dir": "/outputs",
+    "train_end": "2011-11-01",
+    "first_model_end": "2012-01-01",
+    "monitor_start": "2012-01-02",
+    "monitor_end": "2013-01-01",
+    "policy": "weighted",
+    "half_life_days": "28.0",
+    "window_days": "365",
+    "holdout_days": "28",
+    "mae_ratio_limit": "1.5",
+    "consecutive": "3",
+    "missing_limit": "0.05",
+    "min_drift_rows": "72",
+    "sleep_seconds": "0.0"
+  }
+}

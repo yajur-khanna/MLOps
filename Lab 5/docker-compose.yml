@@ -1,0 +1,146 @@
+# Lab 5: ELK for an ML job. The job writes JSON-lines logs, Logstash ships them to Elasticsearch, Kibana shows them.
+#
+#   docker compose up -d --build                     Elasticsearch, Logstash, Kibana, the data views, and the ML job
+#   docker compose --profile report run --rm report  charts read back from Elasticsearch, into ./outputs
+#   docker compose --profile monitoring up -d        also Metricbeat: metrics of the stack and its containers
+#   docker compose down -v                           stop everything and delete the indices
+#
+# Local lab only: security is off (no login, no TLS) and every port is bound to 127.0.0.1 (README, "Security").
+# Memory measured on 2026-11-30: Elasticsearch 0.65 GB, Logstash 0.5 GB, Kibana 0.9 GB. Give Docker 4 GB to run
+# everything at once; raise ES_HEAP, LS_HEAP or KIBANA_HEAP_MB if you have more.
+
+name: lab5-elk
+
+services:
+  elasticsearch:
+    image: elasticsearch:${STACK_VERSION:-9.5.7}
+    container_name: lab5-elasticsearch
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      xpack.ml.enabled: "false"                       # Elasticsearch's own ML features are not used; they cost memory
+      ingest.geoip.downloader.enabled: "false"        # no download of GeoIP databases at start
+      cluster.routing.allocation.disk.threshold_enabled: "false"
+      ES_JAVA_OPTS: "-Xms${ES_HEAP:-256m} -Xmx${ES_HEAP:-256m}"
+    mem_limit: 900m
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    ports:
+      - "127.0.0.1:9200:9200"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' >/dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+    networks: [elk]
+
+  logstash:
+    image: logstash:${STACK_VERSION:-9.5.7}
+    container_name: lab5-logstash
+    depends_on:
+      elasticsearch:
+        condition: service_healthy                  # the original only waited for the container to start
+    environment:
+      LS_JAVA_OPTS: "-Xms${LS_HEAP:-256m} -Xmx${LS_HEAP:-256m}"
+      ES_URL: http://elasticsearch:9200
+    mem_limit: 700m
+    volumes:
+      - ./logstash/config/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
+      - ./logstash/pipeline:/usr/share/logstash/pipeline:ro
+      - ./logs:/usr/share/logstash/ml_logs:ro       # the ML job's log files, read-only
+      - ls_data:/usr/share/logstash/data            # keeps the file positions (sincedb) across restarts
+    ports:
+      - "127.0.0.1:9600:9600"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9600/_node/pipelines/main >/dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 40s
+    networks: [elk]
+
+  kibana:
+    image: kibana:${STACK_VERSION:-9.5.7}
+    container_name: lab5-kibana
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    environment:
+      ELASTICSEARCH_HOSTS: '["http://elasticsearch:9200"]'   # the original set ELASTICSEARCH_URL, a 6.x name
+      NODE_OPTIONS: "--max-old-space-size=${KIBANA_HEAP_MB:-768}"   # 512 MB ran out of heap; 1024 went past 1.5 GB
+    mem_limit: 1536m
+    ports:
+      - "127.0.0.1:5601:5601"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:5601/api/status | grep -q '\"level\":\"available\"'"]
+      interval: 10s
+      timeout: 10s
+      retries: 40
+      start_period: 60s
+    networks: [elk]
+
+  kibana-setup:                                     # one-shot: creates the data views, then exits
+    image: kibana:${STACK_VERSION:-9.5.7}
+    depends_on:
+      kibana:
+        condition: service_healthy
+    environment:
+      KIBANA_URL: http://kibana:5601
+    volumes:
+      - ./kibana:/setup:ro
+    entrypoint: ["bash", "/setup/create_data_views.sh"]
+    restart: "no"
+    mem_limit: 128m
+    networks: [elk]
+
+  ml:                                               # the ML job: trains, then monitors 2012 week by week
+    build: ./ml
+    image: lab5-ml:latest
+    environment:
+      SLEEP_SECONDS: ${SLEEP_SECONDS:-1}            # a pause per scored week, so the dashboard fills live
+      RETRAIN_POLICY: ${RETRAIN_POLICY:-weighted}
+    volumes:
+      - ./logs:/logs
+      - ./outputs:/outputs
+      - ml_models:/models
+    restart: "no"
+    mem_limit: 512m
+    networks: [elk]
+
+  report:                                           # charts and counts read back from Elasticsearch
+    image: lab5-ml:latest
+    profiles: [report]
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    command: ["python", "src/report.py"]
+    environment:
+      ES_URL: http://elasticsearch:9200
+    volumes:
+      - ./outputs:/outputs
+    mem_limit: 512m
+    networks: [elk]
+
+  metricbeat:                                       # optional: metrics of the stack and of this lab's containers
+    image: docker.elastic.co/beats/metricbeat:${STACK_VERSION:-9.5.7}
+    container_name: lab5-metricbeat
+    profiles: [monitoring]
+    user: root                                      # to read the Docker socket
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    command: ["metricbeat", "-e", "--strict.perms=false"]
+    volumes:
+      - ./metricbeat/metricbeat.yml:/usr/share/metricbeat/metricbeat.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    mem_limit: 300m
+    networks: [elk]
+
+volumes:
+  es_data:
+  ls_data:
+  ml_models:
+
+networks:
+  elk:

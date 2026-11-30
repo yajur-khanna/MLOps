@@ -1,0 +1,51 @@
+{
+  "indices": {
+    "ml-training": {
+      "documents": 31,
+      "by_event_type": {
+        "candidate_evaluated": 20,
+        "training_completed": 5,
+        "training_started": 5,
+        "data_validated": 1
+      }
+    },
+    "ml-monitoring": {
+      "documents": 227,
+      "by_event_type": {
+        "alert": 169,
+        "batch_scored": 53,
+        "retrain_triggered": 4,
+        "monitoring_finished": 1
+      }
+    },
+    "ml-unparsed": {
+      "documents": 0,
+      "note": "404 Not Found"
+    }
+  },
+  "alerts_by_type": {
+    "feature_drift": 153,
+    "performance_degraded": 15,
+    "data_quality": 1
+  },
+  "field_types": {
+    "@timestamp": "date",
+    "event_time": "date",
+    "mae": "float",
+    "mae_ratio": "float",
+    "missing_share": "float",
+    "psi_max": "float",
+    "model_version": "long",
+    "psi.temp": "float",
+    "psi.hum": "float",
+    "psi.windspeed": "float",
+    "psi.weathersit": "float",
+    "psi.hr": "float",
+    "psi.workingday": "float",
+    "psi.cnt": "float"
+  },
+  "weeks": 53,
+  "retrains": 4,
+  "first_timestamp": "2012-01-02T05:00:00.000Z",
+  "last_timestamp": "2012-12-31T05:00:00.000Z"
+}
