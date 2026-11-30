@@ -15,7 +15,7 @@ When its error stays too high, it **retrains itself**. Every step is logged as s
 
 Citation: Fanaee-T, H. and Gama, J. (2013). *Event labeling combining ensemble detectors and background knowledge*. Progress in Artificial Intelligence, 1-15. https://doi.org/10.1007/s13748-013-0040-3
 
-`ml/data/hour.csv` is the UCI file, unchanged; `ml/data/UCI_Readme.txt` is UCI's description. The model predicts `cnt`, the rentals in one hour, from 11 features:
+`ml/data/hour.csv` is the UCI file and `ml/data/UCI_Readme.txt` is UCI's description, both unchanged except that Git stores their Windows line endings as Unix ones. The model predicts `cnt`, the rentals in one hour, from 11 features:
 - the season, month, hour and weekday
 - whether it is a holiday or a working day
 - the weather type, temperature, feels-like temperature, humidity and wind speed
