@@ -1,0 +1,4 @@
+# Created by the notebook: the downloaded dataset (the 61 MB zip and about 180 MB taken from it) and the saved Keras baseline
+data/
+artifacts/
+.ipynb_checkpoints/

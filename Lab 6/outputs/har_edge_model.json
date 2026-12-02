@@ -1,0 +1,66 @@
+{
+  "variant": "QAT full int8",
+  "input_shape": [
+    128,
+    9
+  ],
+  "channels": [
+    "body_acc_x",
+    "body_acc_y",
+    "body_acc_z",
+    "body_gyro_x",
+    "body_gyro_y",
+    "body_gyro_z",
+    "total_acc_x",
+    "total_acc_y",
+    "total_acc_z"
+  ],
+  "classes": [
+    "WALKING",
+    "WALKING_UPSTAIRS",
+    "WALKING_DOWNSTAIRS",
+    "SITTING",
+    "STANDING",
+    "LAYING"
+  ],
+  "normalize": {
+    "mean": [
+      -0.00047345535131171346,
+      -0.00031450859387405217,
+      -0.00021866196766495705,
+      0.0009472540696151555,
+      -0.000659823534078896,
+      1.016664919006871e-05,
+      0.8103834986686707,
+      0.019887112081050873,
+      0.06442718207836151
+    ],
+    "std": [
+      0.1935683935880661,
+      0.12197761982679367,
+      0.10690993070602417,
+      0.39717864990234375,
+      0.36448433995246887,
+      0.2552666664123535,
+      0.40438032150268555,
+      0.38462701439857483,
+      0.3670675754547119
+    ]
+  },
+  "input_dtype": "int8",
+  "input_scale": 0.12610231339931488,
+  "input_zero_point": 2,
+  "val_accuracy": 0.9744,
+  "test_accuracy": 0.9192,
+  "test_macro_f1": 0.9192,
+  "size_bytes": 45360,
+  "gzip_bytes": 36080,
+  "sha256": "fac4f22c8d1ade545caa7dd32a7ec6c8536f9bac5980fa1e62736ded9c7e99ef",
+  "made_with": {
+    "tensorflow": "2.22.0",
+    "tf_keras": "2.22.0",
+    "tfmot": "0.8.1",
+    "ai_edge_litert": "2.4.1",
+    "seed": 7305
+  }
+}
